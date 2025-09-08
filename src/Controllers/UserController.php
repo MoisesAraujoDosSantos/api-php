@@ -92,7 +92,7 @@ class UserController {
         $userService = UserService::update($authorization,$body);
 
         if (isset($userService['error'])) {
-            var_dump("veio aqui");
+            
             return $response::json([
                 'error' => true,
                 'success' => false,

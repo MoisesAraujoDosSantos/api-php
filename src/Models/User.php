@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Database;
+use Exception;
 
 class User extends Database
 {
@@ -11,7 +12,13 @@ class User extends Database
     {
         $pdo = self::connection();
 
+        $stmt = $pdo->prepare(" SELECT * FROM users WHERE email = :email");
+        $stmt->execute([':email' => $data['email']]);
+        $user = $stmt->fetch(\PDO::FETCH_ASSOC);
 
+        if($user) {
+            throw new Exception("Email já cadastrado no banco!");            
+        }
 
         $stmt = $pdo->prepare("INSERT INTO users (name, email, password)
         VALUES (:name,:email,:password)");
@@ -26,7 +33,7 @@ class User extends Database
     }
     public static function authentication(array $data)
     {
-    
+
 
         $pdo = self::connection();
 
