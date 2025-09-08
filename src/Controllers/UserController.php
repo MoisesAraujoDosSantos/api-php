@@ -10,9 +10,11 @@ class UserController {
     public function store(Request $request, Response $response)
     {
         $body = $request::body();
-
+        
         $userService = UserService::create($body);
+        var_dump("libr");
         if(isset($userService['error'])){
+            
             return $response::json([
                 'error' => true,
                 'success' => false,
@@ -31,7 +33,6 @@ class UserController {
         $body = $request::body();
 
         $userService = UserService::auth($body);
-
         if(isset($userService['error'])){
             return $response::json([
                 'error' => true,
@@ -50,6 +51,7 @@ class UserController {
     public function fetch(Request $request, Response $response)
     {
         $authorization = $request::authorization();
+        
 
         $userService = UserService::fetch($authorization);
 
@@ -68,6 +70,7 @@ class UserController {
                 'message' => $userService['error']
             ], 400);
         }
+        // var_dump($userService);
         $response::json([
             'error'   => false,
             'success' => true,
@@ -85,6 +88,7 @@ class UserController {
         $userService = UserService::update($authorization,$body);
 
         if (isset($userService['error'])) {
+            var_dump("veio aqui");
             return $response::json([
                 'error' => true,
                 'success' => false,

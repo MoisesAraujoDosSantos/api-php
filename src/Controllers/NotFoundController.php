@@ -16,6 +16,7 @@ class NotFoundController {
             'success' => false,
             'message' => 'Sorry, route not found.'
         ],404);
+        
         return;
     }
     

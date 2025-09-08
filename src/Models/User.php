@@ -4,24 +4,30 @@ namespace App\Models;
 
 use App\Models\Database;
 
-class User extends Database{
+class User extends Database
+{
 
     public static function save(array $data)
     {
         $pdo = self::connection();
 
+
+
         $stmt = $pdo->prepare("INSERT INTO users (name, email, password)
         VALUES (:name,:email,:password)");
 
-        $stmt->execute([
-             $data['name'],
-             $data['email'],
-             $data['password']
 
+        $stmt->execute([
+            $data['name'],
+            $data['email'],
+            $data['password']
         ]);
-        return $pdo->lastInsertId() > 0 ?true : false;
-    }public static function authentication(array $data)
+        return $pdo->lastInsertId() > 0 ? true : false;
+    }
+    public static function authentication(array $data)
     {
+    
+
         $pdo = self::connection();
 
         $stmt = $pdo->prepare("
@@ -32,18 +38,19 @@ class User extends Database{
             WHERE
                 email = :email
             ");
-            $stmt->execute($data['email']);
+        // var_dump($data);
+        $stmt->execute([$data['email']]);
 
-            if($stmt->rowCount() < 1) return false;
-            $user = $stmt->fetch(\PDO::FETCH_ASSOC);
+        if ($stmt->rowCount() < 1) return false;
+        $user = $stmt->fetch(\PDO::FETCH_ASSOC);
 
-            if(!password_verify($data['password'], $user['password'])) return false;
+        if (!password_verify($data['password'], $user['password'])) return false;
 
-            return [
-                'id' => $user['id'],
-                'name' => $user['name'],
-                'email' => $user['email']
-            ];
+        return [
+            'id' => $user['id'],
+            'name' => $user['name'],
+            'email' => $user['email']
+        ];
     }
 
     public static function find(int|string $id)
@@ -65,13 +72,14 @@ class User extends Database{
 
     public static function update(int|string $id, array $data)
     {
+
         $pdo = self::connection();
 
         $stmt = $pdo->prepare("
             UPDATE
                 users 
             SET
-                name = :name,
+                name = :name
             WHERE
                 id = :id
         ");
@@ -96,5 +104,4 @@ class User extends Database{
 
         return $stmt->rowCount() > 0 ? true : false;
     }
-
 }

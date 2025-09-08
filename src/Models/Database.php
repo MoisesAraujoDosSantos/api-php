@@ -7,7 +7,7 @@ class Database {
 
     public static function connection()
     {
-        $pdo = new \Pdo('pgsql:host=localhost,port=5432,dbname=alura_banco','postgres','@postgres');
+        $pdo = new \Pdo('pgsql:host=localhost,port=5432,dbname=postgres','postgres','@postgres');
         
         return $pdo;
     }

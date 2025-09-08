@@ -8,6 +8,7 @@ use App\Models\User;
 class UserService {
     public static function create(array $data)
     {
+
         try {
             $fields = Validator::validate([
                 'name'     => $data['name']     ?? '',
@@ -16,7 +17,7 @@ class UserService {
             ]);
             
             $fields['password'] = password_hash($fields['password'],PASSWORD_DEFAULT);
-            
+
             $user = User::save($fields);
             
             if(!$user) return ['error'=> 'Sorry, we could not create your account.'];
@@ -27,8 +28,8 @@ class UserService {
             //bom criar uma classe para pegar os erros, depois mexo
             if($e->errorInfo[0] === '08006')  return ['error' => "Sorry, we could not connect to the database."];
             if ($e->errorInfo[0] === '08006')  return ['error' => "Sorry, user already exists."];
-            
-            return ['error' => $e->errorInfo[0]];
+            // lembrar de arrumar o user service para pegar errorInfo[0]
+            return ['error' => $e->errorInfo];
         }
         catch (\Exception $e) {
             return ['error' => $e->getMessage()];
@@ -37,10 +38,11 @@ class UserService {
     
     public static function auth(array $data)
     {
+
         try {
             $fields = Validator::validate([
                 'email' => $data['email'] ?? '',
-                'passwowrd' => $data['password']?? ''
+                'password' => $data['password']?? ''
             ]);
             $user = User::authentication($fields);
 
@@ -65,6 +67,7 @@ class UserService {
     public static function fetch(mixed $authorization)
     {
         try{
+            
             if (isset($authorization['error'])){
                 return ['unauthorized' => $authorization['error']];
             }
@@ -72,7 +75,6 @@ class UserService {
             $userFromJWT = JWT::verify($authorization);
 
             if(!$userFromJWT) return ['unauthorized' => "Please, login to acess this resource"];
-
             $user = User::find($userFromJWT['id']);
 
             if(!$user) return ['error' => 'Sorry, we could not find your account.'];
@@ -111,7 +113,7 @@ public static function update(mixed $authorization, array $data)
         if ($e->errorInfo[0] === '08006')  return ['error' => "Sorry, we could not connect to the database."];
         // if ($e->errorInfo[0] === '08006')  return ['error' => "Sorry, user already exists."];
         
-        return ['error' => $e->errorInfo[0]];
+        return ['error' => $e->errorInfo];
     } catch (\Exception $e) {
         return ['error' => $e->getMessage()];
     }
