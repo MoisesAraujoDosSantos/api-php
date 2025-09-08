@@ -12,7 +12,7 @@ class UserController {
         $body = $request::body();
         
         $userService = UserService::create($body);
-        var_dump("libr");
+       
         if(isset($userService['error'])){
             
             return $response::json([
@@ -33,6 +33,7 @@ class UserController {
         $body = $request::body();
 
         $userService = UserService::auth($body);
+        
         if(isset($userService['error'])){
             return $response::json([
                 'error' => true,
@@ -70,11 +71,14 @@ class UserController {
                 'message' => $userService['error']
             ], 400);
         }
-        // var_dump($userService);
+        $safeUserInfo = array_filter($userService,function($key)
+         {
+            return $key !== 'password';
+        }, ARRAY_FILTER_USE_KEY);
         $response::json([
             'error'   => false,
             'success' => true,
-            'jwt'     => $userService
+            'jwt'     => $safeUserInfo
         ], 200);
         return;
     }
