@@ -6,26 +6,27 @@ use App\Http\Request;
 use App\Http\Response;
 use App\Services\UserService;
 
-class UserController {
+class UserController
+{
     public function store(Request $request, Response $response)
     {
         $body = $request::body();
-        
+
         $userService = UserService::create($body);
-       
-        if(isset($userService['error'])){
-            
+
+        if (isset($userService['error'])) {
+
             return $response::json([
                 'error' => true,
                 'success' => false,
                 'message' => $userService['error']
-            ],400);
+            ], 400);
         }
         $response::json([
             'error'   => false,
             'success' => true,
             'data'    => $userService
-        ],201);
+        ], 201);
     }
 
     public function login(Request $request, Response $response)
@@ -33,26 +34,26 @@ class UserController {
         $body = $request::body();
 
         $userService = UserService::auth($body);
-        
-        if(isset($userService['error'])){
+
+        if (isset($userService['error'])) {
             return $response::json([
                 'error' => true,
                 'success' => false,
                 'message' => $userService['error']
-            ],400);
+            ], 400);
         }
         $response::json([
             'error'   => false,
             'success' => true,
             'jwt'     => $userService
-        ],200);
+        ], 200);
         return;
     }
 
     public function fetch(Request $request, Response $response)
     {
         $authorization = $request::authorization();
-        
+
 
         $userService = UserService::fetch($authorization);
 
@@ -71,8 +72,7 @@ class UserController {
                 'message' => $userService['error']
             ], 400);
         }
-        $safeUserInfo = array_filter($userService,function($key)
-         {
+        $safeUserInfo = array_filter($userService, function ($key) {
             return $key !== 'password';
         }, ARRAY_FILTER_USE_KEY);
         $response::json([
@@ -89,10 +89,10 @@ class UserController {
 
         $body = $request::body();
 
-        $userService = UserService::update($authorization,$body);
+        $userService = UserService::update($authorization, $body);
 
         if (isset($userService['error'])) {
-            
+
             return $response::json([
                 'error' => true,
                 'success' => false,

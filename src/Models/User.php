@@ -16,8 +16,8 @@ class User extends Database
         $stmt->execute([':email' => $data['email']]);
         $user = $stmt->fetch(\PDO::FETCH_ASSOC);
 
-        if($user) {
-            throw new Exception("Email já cadastrado no banco!");            
+        if ($user) {
+            throw new Exception("Email já cadastrado no banco!");
         }
 
         $stmt = $pdo->prepare("INSERT INTO users (name, email, password)

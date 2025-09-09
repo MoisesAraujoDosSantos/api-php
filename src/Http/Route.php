@@ -2,7 +2,8 @@
 
 namespace App\Http;
 
-class Route {
+class Route
+{
     private static array $routes = [];
 
     public static function get(string $path, string $action)
